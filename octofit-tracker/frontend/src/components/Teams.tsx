@@ -1,10 +1,11 @@
+import { getJson } from '../api/client.js';
 import { useApiResource } from '../api/useApiResource.js';
 import { ResourceView } from './ResourceView.js';
 
 type Team = { name: string; members?: unknown[] };
 
 export default function Teams() {
-  const resource = useApiResource<{ teams: Team[] }>('/api/teams');
+  const resource = useApiResource('/api/teams', () => getJson<{ teams: Team[] }>('/api/teams'));
   return (
     <ResourceView
       title="Teams"

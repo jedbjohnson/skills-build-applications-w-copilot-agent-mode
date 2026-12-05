@@ -1,15 +1,15 @@
+import { getJson } from '../api/client.js';
 import { useApiResource } from '../api/useApiResource.js';
 import { ResourceView } from './ResourceView.js';
 
 // The workouts page shows suggestions for one demo learner until authentication exists (out of scope).
 const demoUserEmail = 'mona@example.com';
+const suggestionsPath = `/api/workouts/suggestions/${encodeURIComponent(demoUserEmail)}`;
 
 type Suggestion = { title: string; reason: string };
 
 export default function Workouts() {
-  const resource = useApiResource<{ suggestions: Suggestion[] }>(
-    `/api/workouts/suggestions/${encodeURIComponent(demoUserEmail)}`,
-  );
+  const resource = useApiResource(suggestionsPath, () => getJson<{ suggestions: Suggestion[] }>(suggestionsPath));
   return (
     <ResourceView
       title="Workout suggestions"

@@ -1,10 +1,11 @@
+import { getJson } from '../api/client.js';
 import { useApiResource } from '../api/useApiResource.js';
 import { ResourceView } from './ResourceView.js';
 
 type Row = { rank: number; teamName: string; totalPoints: number };
 
 export default function Leaderboard() {
-  const resource = useApiResource<{ leaderboard: Row[] }>('/api/leaderboard');
+  const resource = useApiResource('/api/leaderboard', () => getJson<{ leaderboard: Row[] }>('/api/leaderboard'));
   return (
     <ResourceView
       title="Leaderboard"

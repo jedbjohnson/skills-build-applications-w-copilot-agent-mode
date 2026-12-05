@@ -1,10 +1,11 @@
+import { getJson } from '../api/client.js';
 import { useApiResource } from '../api/useApiResource.js';
 import { ResourceView } from './ResourceView.js';
 
 type Activity = { type: string; minutes: number; points: number };
 
 export default function Activities() {
-  const resource = useApiResource<{ activities: Activity[] }>('/api/activities');
+  const resource = useApiResource('/api/activities', () => getJson<{ activities: Activity[] }>('/api/activities'));
   return (
     <ResourceView
       title="Activities"
